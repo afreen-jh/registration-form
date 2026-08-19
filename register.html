@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration - EduPortal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body { min-height: 100vh; background: #0f172a; display: flex; justify-content: center; align-items: center; padding: 20px; }
+    
+    .register-card { background: white; padding: 40px; border-radius: 16px; width: 100%; max-width: 450px; }
+    .register-card h2 { font-size: 1.6rem; color: #0f172a; margin-bottom: 8px; text-align: center; }
+    .register-card p { color: #64748b; font-size: 0.85rem; text-align: center; margin-bottom: 24px; }
+    
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: #334155; }
+    .form-group input, .form-group select { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.9rem; outline: none; }
+    
+    .btn-submit { width: 100%; background: #4f46e5; color: white; padding: 12px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; transition: 0.2s; margin-top: 10px; }
+    .btn-submit:hover { background: #4338ca; }
+  </style>
+</head>
+<body>
+
+  <div class="register-card">
+    <h2>Student Enrollment</h2>
+    <p>Complete your registration to access your dashboard.</p>
+
+    <form id="enrollmentForm">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="fullname" placeholder="Enter your full name" required>
+      </div>
+
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="email" placeholder="name@example.com" required>
+      </div>
+
+      <div class="form-group">
+        <label>Select Track</label>
+        <select id="course">
+          <option value="Full-Stack Web Development">Full-Stack Web Development</option>
+          <option value="UI/UX Product Design">UI/UX Product Design</option>
+          <option value="Data Science & AI">Data Science & AI</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn-submit">Complete Enrollment <i class="fa-solid fa-arrow-right"></i></button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById('enrollmentForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('fullname').value;
+      const courseSelect = document.getElementById('course');
+      const courseName = courseSelect.options[courseSelect.selectedIndex].text;
+
+      // Save student data locally
+      localStorage.setItem('studentName', name);
+      localStorage.setItem('enrolledCourse', courseName);
+
+      // Redirect to Dashboard
+      window.location.href = 'dashboard.html';
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard - EduPortal</title>
+  <!-- Google Fonts & FontAwesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body { background-color: #f8fafc; color: #0f172a; min-height: 100vh; }
+
+    /* Navbar */
+    .navbar { background: white; padding: 16px 32px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    .logo { font-weight: 700; font-size: 1.2rem; color: #4f46e5; display: flex; align-items: center; gap: 8px; }
+    .user-profile { display: flex; align-items: center; gap: 12px; font-weight: 500; }
+    .btn-logout { background: #f1f5f9; color: #64748b; padding: 8px 14px; border-radius: 8px; text-decoration: none; font-size: 0.85rem; font-weight: 600; transition: 0.2s; }
+    .btn-logout:hover { background: #fee2e2; color: #ef4444; }
+
+    /* Layout */
+    .container { max-width: 1100px; margin: 40px auto; padding: 0 20px; }
+    .welcome-card { background: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%); color: white; padding: 32px; border-radius: 16px; margin-bottom: 28px; }
+    .welcome-card h1 { font-size: 1.8rem; margin-bottom: 6px; }
+    .welcome-card p { opacity: 0.9; font-size: 0.95rem; }
+
+    /* Stats Grid */
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 32px; }
+    .stat-card { background: white; padding: 20px; border-radius: 12px; border: 1px solid #e2e8f0; display: flex; align-items: center; gap: 16px; }
+    .stat-icon { width: 44px; height: 44px; border-radius: 10px; background: #e0e7ff; color: #4f46e5; display: flex; justify-content: center; align-items: center; font-size: 1.2rem; }
+    .stat-info h4 { font-size: 1.3rem; }
+    .stat-info p { font-size: 0.8rem; color: #64748b; }
+
+    /* Dashboard Main Grid */
+    .dashboard-layout { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }
+    @media (max-width: 768px) { .dashboard-layout { grid-template-columns: 1fr; } }
+
+    .section-title { font-size: 1.1rem; margin-bottom: 16px; font-weight: 600; }
+
+    /* Course Card */
+    .course-card { background: white; padding: 24px; border-radius: 12px; border: 1px solid #e2e8f0; }
+    .course-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
+    .course-info h3 { font-size: 1.1rem; margin-bottom: 4px; }
+    .course-info p { color: #64748b; font-size: 0.85rem; }
+    
+    .btn-classroom { background: #4f46e5; color: white; padding: 10px 18px; border-radius: 8px; border: none; font-weight: 600; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 8px; }
+    .btn-classroom:hover { background: #4338ca; }
+
+    /* Progress Bar */
+    .progress-bar-bg { width: 100%; height: 8px; background: #f1f5f9; border-radius: 10px; overflow: hidden; margin-top: 8px; }
+    .progress-bar-fill { width: 15%; height: 100%; background: #4f46e5; }
+
+    /* Events Sidebar */
+    .schedule-card { background: white; padding: 20px; border-radius: 12px; border: 1px solid #e2e8f0; }
+    .event-item { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid #f1f5f9; }
+    .event-item:last-child { border-bottom: none; }
+    .event-date { background: #f1f5f9; padding: 8px 12px; border-radius: 8px; text-align: center; min-width: 50px; }
+    .event-date .day { font-weight: 700; color: #4f46e5; font-size: 1rem; }
+    .event-date .month { font-size: 0.7rem; color: #64748b; text-transform: uppercase; }
+    .event-details h5 { font-size: 0.85rem; }
+    .event-details p { font-size: 0.75rem; color: #64748b; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navbar -->
+  <nav class="navbar">
+    <div class="logo"><i class="fa-solid fa-graduation-cap"></i> EduPortal</div>
+    <div class="user-profile">
+      <i class="fa-regular fa-circle-user fa-lg" style="color: #4f46e5;"></i>
+      <span id="displayStudentName">Student</span>
+      <a href="index.html" class="btn-logout">Log Out</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- Welcome Banner -->
+    <div class="welcome-card">
+      <h1>Welcome back, <span id="welcomeName">Student</span>! 👋</h1>
+      <p>Your enrollment has been successfully registered. Track your learning progress below.</p>
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-book-open"></i></div>
+        <div class="stat-info">
+          <h4>1</h4>
+          <p>Enrolled Course</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-chart-line"></i></div>
+        <div class="stat-info">
+          <h4>15%</h4>
+          <p>Overall Progress</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-clock"></i></div>
+        <div class="stat-info">
+          <h4>2</h4>
+          <p>Upcoming Tasks</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Section -->
+    <div class="dashboard-layout">
+      <!-- Course Section -->
+      <div>
+        <h2 class="section-title">Enrolled Courses</h2>
+        <div class="course-card">
+          <div class="course-header">
+            <div class="course-info">
+              <h3 id="displayCourseName">Data Science & AI</h3>
+              <p>Starts Next Monday • 12 Weeks Duration</p>
+            </div>
+            <button class="btn-classroom" onclick="openClassroom()">Go to Classroom <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+
+          <div style="margin-top: 16px;">
+            <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:#64748b;">
+              <span>Course Completion</span>
+              <span>15%</span>
+            </div>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Schedule Section -->
+      <div>
+        <h2 class="section-title">Upcoming Schedule</h2>
+        <div class="schedule-card">
+          <div class="event-item">
+            <div class="event-date">
+              <div class="day">10</div>
+              <div class="month">AUG</div>
+            </div>
+            <div class="event-details">
+              <h5>Live Orientation Session</h5>
+              <p>10:00 AM • Zoom</p>
+            </div>
+          </div>
+          <div class="event-item">
+            <div class="event-date">
+              <div class="day">12</div>
+              <div class="month">AUG</div>
+            </div>
+            <div class="event-details">
+              <h5>Module 1 Released</h5>
+              <p>Introductory Assignment</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load student data from local storage
+      const name = localStorage.getItem('studentName') || 'Student';
+      const course = localStorage.getItem('enrolledCourse') || 'Data Science & AI';
+
+      document.getElementById('displayStudentName').textContent = name;
+      document.getElementById('welcomeName').textContent = name.split(' ')[0]; // Gets first name
+      document.getElementById('displayCourseName').textContent = course;
+    });
+
+    // Navigates directly to classroom page
+    function openClassroom() {
+      window.location.href = 'classroom.html';
+    }
+  </script>
+
+</body>
+</html>

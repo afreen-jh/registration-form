@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Login - EduPortal</title>
+  <!-- Google Fonts & FontAwesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="form-container">
+    <div class="form-header">
+      <div class="badge">EduPortal</div>
+      <h2>Welcome Back</h2>
+      <p>Log in to access your courses and dashboard.</p>
+    </div>
+
+    <form id="loginForm" action="#">
+      <!-- Email Address -->
+      <div class="input-group">
+        <label for="login-email">Email Address</label>
+        <div class="input-wrapper">
+          <i class="fa-regular fa-envelope input-icon"></i>
+          <input type="email" id="login-email" name="email" placeholder="alex@example.com" required />
+        </div>
+      </div>
+
+      <!-- Password with Eye Toggle -->
+      <div class="input-group">
+        <label for="login-password">Password</label>
+        <div class="input-wrapper">
+          <i class="fa-solid fa-lock input-icon"></i>
+          <input type="password" id="login-password" name="password" placeholder="Enter your password" required />
+          <i class="fa-solid fa-eye toggle-password" id="toggleLoginPassword"></i>
+        </div>
+      </div>
+
+      <!-- Remember Me & Forgot Password -->
+      <div class="form-options">
+        <label class="remember-me">
+          <input type="checkbox" id="remember" name="remember" />
+          <span>Remember me</span>
+        </label>
+        <a href="#" class="forgot-link">Forgot Password?</a>
+      </div>
+
+      <!-- Submit Button -->
+      <button type="submit" class="submit-btn">
+        <span>Log In</span>
+        <i class="fa-solid fa-arrow-right-to-bracket"></i>
+      </button>
+
+      <!-- Footer -->
+      <div class="form-footer">
+        <p>Don't have an account? <a href="index.html">Enroll Now</a></p>
+      </div>
+    </form>
+  </div>
+
+  <script src="login.js"></script>
+</body>
+</html>

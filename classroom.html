@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Classroom - EduPortal</title>
+  <!-- Google Fonts & FontAwesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body { background-color: #f8fafc; color: #0f172a; min-height: 100vh; padding-bottom: 50px; }
+
+    /* Navbar */
+    .navbar { background: white; padding: 16px 32px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    .logo { font-weight: 700; font-size: 1.2rem; color: #4f46e5; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+    .btn-back { background: #f1f5f9; color: #334155; padding: 8px 14px; border-radius: 8px; text-decoration: none; font-size: 0.85rem; font-weight: 600; transition: 0.2s; }
+    .btn-back:hover { background: #e2e8f0; }
+
+    /* Main Content Layout */
+    .container { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
+    .header-section { margin-bottom: 20px; }
+    .header-section h1 { font-size: 1.6rem; color: #0f172a; }
+    .header-section p { color: #64748b; font-size: 0.9rem; }
+
+    /* Progress Bar Header */
+    .progress-container { background: white; padding: 16px 20px; border-radius: 12px; border: 1px solid #e2e8f0; margin-bottom: 24px; display: flex; align-items: center; gap: 20px; }
+    .progress-bar-bg { flex: 1; height: 10px; background: #e2e8f0; border-radius: 20px; overflow: hidden; }
+    .progress-bar-fill { height: 100%; width: 0%; background: #4f46e5; transition: width 0.4s ease; }
+    .progress-text { font-size: 0.85rem; font-weight: 600; color: #334155; white-space: nowrap; }
+
+    .classroom-layout { display: grid; grid-template-columns: 2.5fr 1fr; gap: 24px; }
+    @media (max-width: 900px) { .classroom-layout { grid-template-columns: 1fr; } }
+
+    /* Video Player Container */
+    .video-card { background: white; padding: 20px; border-radius: 16px; border: 1px solid #e2e8f0; }
+    .video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; background: #000; }
+    .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+
+    .video-header-flex { display: flex; justify-content: space-between; align-items: flex-start; gap: 15px; margin-top: 20px; }
+    .video-info h2 { font-size: 1.2rem; margin-bottom: 8px; }
+    .video-info p { font-size: 0.88rem; color: #64748b; line-height: 1.5; }
+
+    .btn-complete { background: #10b981; color: white; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 0.85rem; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; transition: 0.2s; }
+    .btn-complete:hover { background: #059669; }
+    .btn-complete.completed { background: #e2e8f0; color: #64748b; cursor: default; }
+
+    /* Resources Section */
+    .resources-card { margin-top: 20px; padding-top: 20px; border-top: 1px solid #f1f5f9; }
+    .resources-card h4 { font-size: 0.95rem; margin-bottom: 12px; color: #334155; display: flex; align-items: center; gap: 8px; }
+    
+    .resource-btn { 
+      display: inline-flex; 
+      align-items: center; 
+      gap: 8px; 
+      background: #e0e7ff; 
+      color: #4f46e5; 
+      border: none;
+      padding: 10px 16px; 
+      border-radius: 8px; 
+      font-size: 0.85rem; 
+      font-weight: 600; 
+      margin-right: 10px; 
+      margin-top: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .resource-btn:hover { background: #4f46e5; color: white; transform: translateY(-2px); }
+
+    /* Assignment Section */
+    .assignment-card { margin-top: 24px; background: white; padding: 20px; border-radius: 16px; border: 1px solid #e2e8f0; }
+    .assignment-card h3 { font-size: 1rem; margin-bottom: 12px; color: #0f172a; display: flex; align-items: center; gap: 8px; }
+    .upload-box { display: flex; gap: 12px; margin-top: 10px; }
+    .upload-box input[type="file"] { flex: 1; padding: 8px; border: 1px border-dashed #cbd5e1; border-radius: 8px; background: #f8fafc; font-size: 0.85rem; }
+    .btn-submit { background: #4f46e5; color: white; border: none; padding: 8px 18px; border-radius: 8px; font-weight: 600; font-size: 0.85rem; cursor: pointer; }
+    .btn-submit:hover { background: #4338ca; }
+
+    /* Notes/Comments Section */
+    .notes-card { margin-top: 24px; background: white; padding: 20px; border-radius: 16px; border: 1px solid #e2e8f0; }
+    .notes-card h3 { font-size: 1rem; margin-bottom: 12px; color: #0f172a; display: flex; align-items: center; gap: 8px; }
+    .notes-card textarea { width: 100%; height: 80px; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.85rem; resize: none; margin-bottom: 10px; outline: none; }
+    .notes-card textarea:focus { border-color: #4f46e5; }
+
+    /* Modules Sidebar */
+    .playlist-card { background: white; padding: 20px; border-radius: 16px; border: 1px solid #e2e8f0; height: fit-content; }
+    .playlist-card h3 { font-size: 1rem; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid #f1f5f9; }
+
+    .lesson-item { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 8px; cursor: pointer; transition: 0.2s; margin-bottom: 6px; }
+    .lesson-item:hover { background: #f8fafc; }
+    .lesson-item.active { background: #e0e7ff; color: #4f46e5; font-weight: 600; }
+    .lesson-icon { width: 32px; height: 32px; border-radius: 50%; background: #f1f5f9; display: flex; justify-content: center; align-items: center; font-size: 0.8rem; flex-shrink: 0; }
+    .lesson-item.active .lesson-icon { background: #4f46e5; color: white; }
+    .lesson-item.is-done .lesson-icon { background: #10b981; color: white; }
+    .lesson-details h5 { font-size: 0.85rem; }
+    .lesson-details p { font-size: 0.75rem; color: #64748b; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navbar -->
+  <nav class="navbar">
+    <a href="dashboard.html" class="logo"><i class="fa-solid fa-graduation-cap"></i> EduPortal</a>
+    <a href="dashboard.html" class="btn-back"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</a>
+  </nav>
+
+  <div class="container">
+    <div class="header-section">
+      <h1 id="courseTitle">Classroom</h1>
+      <p>Welcome to your interactive video lessons.</p>
+    </div>
+
+    <!-- Live Dynamic Progress Bar -->
+    <div class="progress-container">
+      <span class="progress-text"><i class="fa-solid fa-chart-line"></i> Course Progress:</span>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressBar"></div>
+      </div>
+      <span class="progress-text" id="progressPercent">0% Completed</span>
+    </div>
+
+    <div class="classroom-layout">
+      
+      <!-- Main Lesson Player & Interactive Controls -->
+      <div>
+        <div class="video-card">
+          <div class="video-wrapper">
+            <iframe id="videoPlayer" src="" title="Lesson Video" allowfullscreen></iframe>
+          </div>
+
+          <div class="video-info">
+            <div class="video-header-flex">
+              <div>
+                <h2 id="lessonTitle">Loading Lesson...</h2>
+                <p id="lessonDesc">Lesson description will appear here.</p>
+              </div>
+              <button id="markCompleteBtn" onclick="toggleLessonComplete()" class="btn-complete">
+                <i class="fa-solid fa-circle-check"></i> Mark Complete
+              </button>
+            </div>
+
+            <!-- Download Resources -->
+            <div class="resources-card">
+              <h4><i class="fa-solid fa-paperclip"></i> Lesson Resources</h4>
+              
+              <button type="button" onclick="downloadSyllabus()" class="resource-btn">
+                <i class="fa-solid fa-file-lines"></i> Course Syllabus (.txt)
+              </button>
+
+              <button type="button" onclick="downloadStarterCode()" class="resource-btn">
+                <i class="fa-solid fa-code"></i> Starter Code (.py)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Assignment Upload Area -->
+        <div class="assignment-card">
+          <h3><i class="fa-solid fa-cloud-arrow-up"></i> Submit Module Assignment</h3>
+          <p style="font-size:0.82rem; color:#64748b;">Upload your completed source code or homework file (.zip, .pdf, .py, .js) for evaluation.</p>
+          <div class="upload-box">
+            <input type="file" id="assignmentFileInput">
+            <button class="btn-submit" onclick="submitAssignment()">Submit</button>
+          </div>
+        </div>
+
+        <!-- Personal Notes Section -->
+        <div class="notes-card">
+          <h3><i class="fa-solid fa-pen-to-square"></i> Lesson Notes</h3>
+          <textarea id="lessonNotes" placeholder="Type key takeaways, code snippets, or thoughts here..."></textarea>
+          <button class="btn-submit" onclick="saveNotes()">Save Notes</button>
+        </div>
+      </div>
+
+      <!-- Modules List Sidebar -->
+      <div class="playlist-card">
+        <h3>Course Content</h3>
+        <div id="playlistContainer">
+          <!-- Dynamically populated via JS -->
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // Course Lessons Database (Using verified embeddable videos)
+    const courseData = {
+      "Full-Stack Web Development": [
+        { id: 0, title: "1. HTML & CSS Essentials", videoId: "qz0aGYrrlhU", desc: "Master basic layout structures, modern flexbox, CSS grid, and responsive web design rules." },
+        { id: 1, title: "2. JavaScript Fundamentals", videoId: "hdI2bqOjy3c", desc: "Learn DOM manipulation, event listeners, functions, arrays, and modern ES6+ syntax." },
+        { id: 2, title: "3. Building Full-Stack Apps", videoId: "nu_pCVPKzTk", desc: "Connect frontend user interfaces with backend Node.js APIs and databases." }
+      ],
+      "Data Science & AI": [
+        { id: 0, title: "1. Course Orientation", videoId: "aircAruvnKk", desc: "Overview of the curriculum, setting up your environment, and machine learning basics." },
+        { id: 1, title: "2. Environment Setup", videoId: "rfscVS0vtbw", desc: "Installing Python, VS Code, and essential data libraries like Pandas and NumPy." },
+        { id: 2, title: "3. Neural Networks Intro", videoId: "kqtD5dpn9C8", desc: "Deep dive into building your first deep learning model step-by-step." }
+      ],
+      "UI/UX Product Design": [
+        { id: 0, title: "1. Intro to Figma & Design", videoId: "c9Wg6A_zE-w", desc: "Understanding grid systems, typography, color theory, and prototyping in Figma." },
+        { id: 1, title: "2. Wireframing & UX Flow", videoId: "FTFaQWZBqQ8", desc: "Mapping user journeys, low-fidelity wireframes, and usability testing best practices." },
+        { id: 2, title: "3. Interactive Prototypes", videoId: "3q3FV65Zrhk", desc: "Converting wireframes into interactive high-fidelity clickable UI prototypes." }
+      ]
+    };
+
+    let currentCourse = "Data Science & AI";
+    let activeLessonIndex = 0;
+    let completedLessons = JSON.parse(localStorage.getItem('completedLessons')) || [];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Fetch selected course from registration
+      const savedCourse = localStorage.getItem('enrolledCourse');
+      if (savedCourse && courseData[savedCourse]) {
+        currentCourse = savedCourse;
+      }
+
+      document.getElementById('courseTitle').textContent = `${currentCourse} - Classroom`;
+      renderPlaylist();
+      selectLesson(0);
+      updateProgressBar();
+
+      // Load saved notes if available
+      const savedNotes = localStorage.getItem(`notes_${currentCourse}`);
+      if (savedNotes) {
+        document.getElementById('lessonNotes').value = savedNotes;
+      }
+    });
+
+    // Render Course Playlist Sidebar
+    function renderPlaylist() {
+      const container = document.getElementById('playlistContainer');
+      container.innerHTML = '';
+      const lessons = courseData[currentCourse];
+
+      lessons.forEach((lesson, index) => {
+        const isDone = completedLessons.includes(`${currentCourse}_${index}`);
+        const item = document.createElement('div');
+        item.className = `lesson-item ${index === activeLessonIndex ? 'active' : ''} ${isDone ? 'is-done' : ''}`;
+        item.onclick = () => selectLesson(index);
+
+        item.innerHTML = `
+          <div class="lesson-icon">
+            <i class="fa-solid ${isDone ? 'fa-check' : 'fa-play'}"></i>
+          </div>
+          <div class="lesson-details">
+            <h5>${lesson.title}</h5>
+            <p>Module ${index + 1}</p>
+          </div>
+        `;
+        container.appendChild(item);
+      });
+    }
+
+    // Load Selected Lesson
+    function selectLesson(index) {
+      activeLessonIndex = index;
+      const lesson = courseData[currentCourse][index];
+
+      document.getElementById('lessonTitle').textContent = lesson.title;
+      document.getElementById('lessonDesc').textContent = lesson.desc;
+      document.getElementById('videoPlayer').src = `https://www.youtube.com/embed/${lesson.videoId}?autoplay=0`;
+
+      // Update Completion Button state
+      const isDone = completedLessons.includes(`${currentCourse}_${index}`);
+      const btn = document.getElementById('markCompleteBtn');
+      if (isDone) {
+        btn.classList.add('completed');
+        btn.innerHTML = `<i class="fa-solid fa-circle-check"></i> Completed`;
+      } else {
+        btn.classList.remove('completed');
+        btn.innerHTML = `<i class="fa-solid fa-circle-check"></i> Mark Complete`;
+      }
+
+      renderPlaylist();
+    }
+
+    // Toggle Lesson Completion State
+    function toggleLessonComplete() {
+      const lessonKey = `${currentCourse}_${activeLessonIndex}`;
+      const indexInArr = completedLessons.indexOf(lessonKey);
+
+      if (indexInArr === -1) {
+        completedLessons.push(lessonKey);
+      } else {
+        completedLessons.splice(indexInArr, 1);
+      }
+
+      localStorage.setItem('completedLessons', JSON.stringify(completedLessons));
+      selectLesson(activeLessonIndex);
+      updateProgressBar();
+    }
+
+    // Update Progress Bar
+    function updateProgressBar() {
+      const totalLessons = courseData[currentCourse].length;
+      let completedCount = 0;
+
+      for (let i = 0; i < totalLessons; i++) {
+        if (completedLessons.includes(`${currentCourse}_${i}`)) {
+          completedCount++;
+        }
+      }
+
+      const percentage = Math.round((completedCount / totalLessons) * 100);
+      document.getElementById('progressBar').style.width = `${percentage}%`;
+      document.getElementById('progressPercent').textContent = `${percentage}% Completed`;
+
+      // Save overall percentage so Dashboard can display it!
+      localStorage.setItem('courseProgress', percentage);
+    }
+
+    // Save Personal Notes
+    function saveNotes() {
+      const notes = document.getElementById('lessonNotes').value;
+      localStorage.setItem(`notes_${currentCourse}`, notes);
+      alert('Notes saved successfully!');
+    }
+
+    // Submit Homework
+    function submitAssignment() {
+      const input = document.getElementById('assignmentFileInput');
+      if (input.files.length === 0) {
+        alert('Please choose a file to upload first.');
+        return;
+      }
+      alert(`Assignment "${input.files[0].name}" submitted successfully!`);
+      input.value = '';
+    }
+
+    // Generate & Download Syllabus File (.txt)
+    function downloadSyllabus() {
+      const syllabusText = 
+`==================================================
+${currentCourse.toUpperCase()} - OFFICIAL SYLLABUS
+==================================================
+
+MODULE 1: Foundation & Setup
+- Environment configuration & tools introduction
+- Industry standards & fundamental concepts
+
+MODULE 2: Core Concepts & Practice
+- In-depth module topics & practical exercises
+- Real-world project implementation
+
+MODULE 3: Final Project & Review
+- Capstone project build & portfolio deployment`;
+
+      const blob = new Blob([syllabusText], { type: 'text/plain' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `${currentCourse.replace(/\s+/g, '_')}_Syllabus.txt`;
+      link.click();
+      URL.revokeObjectURL(link.href);
+    }
+
+    // Generate & Download Starter Code (.py)
+    function downloadStarterCode() {
+      const pythonCode = 
+`# Starter Code for ${currentCourse}
+print("EduPortal Environment Ready!")
+
+# Add your project solution below:
+def main():
+    print("Welcome to ${currentCourse}")
+
+if __name__ == "__main__":
+    main()`;
+
+      const blob = new Blob([pythonCode], { type: 'text/plain' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'starter_code.py';
+      link.click();
+      URL.revokeObjectURL(link.href);
+    }
+  </script>
+
+</body>
+</html>
